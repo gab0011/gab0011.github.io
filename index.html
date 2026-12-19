@@ -1,434 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jhon Gabriel Maglana portfolio</title>
-<meta name="claude:search" content="A job-seeking portfolio for an IT support specialist who is also a web developer and UI/UX designer. Sections cover why to hire him, how he can help a company, website projects, support experience, filterable skills, work history and contact details. Soft dark theme with a switchable accent color, wireframe-style visuals and monospaced details. Also known as a personal website or online resume.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: soft forest-slate dark with a single green accent, UI-tool visuals as the signature. */
-:root{
-  --bg:#131917; --bg2:#19211e; --panel:#1f2925; --ink:#eef3f0; --mute:#94a59d; --line:#2b3731; --accent:#46d6a0; --on-accent:#062219;
-  --warm:#9be5c4;
-  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
-  color-scheme:dark;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f3">
+  <meta name="description" content="Portfolio of Jhon Gabriel E. Maglana, Front-End Developer and Web Designer based in Quezon City, Philippines.">
+  <title>Jhon Maglana — Front-End Developer & Web Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; }
+:root { --ink:#171717; --muted:#707070; --line:#e7e7e4; --paper:#fff; --canvas:#efefed; --soft:#f5f5f3; --accent:#c7f36b; }
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
+body { margin:0; background:var(--canvas); color:var(--ink); font-family:"DM Sans",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+.page-shell { width:min(1440px, calc(100% - 64px)); margin:48px auto; background:var(--paper); box-shadow:0 24px 70px rgba(0,0,0,.08); overflow:hidden; }
+.site-header { height:94px; padding:0 clamp(24px,4.3vw,64px); display:grid; grid-template-columns:1fr 2fr 1fr; align-items:center; position:relative; z-index:5; }
+.wordmark { font-size:27px; font-weight:700; letter-spacing:-2px; width:max-content; }
+.wordmark span,.period { color:#a1cd48; }
+.main-nav { display:flex; justify-content:center; gap:36px; font-size:13px; font-weight:500; }
+.main-nav a,.text-link,.site-footer a { transition:opacity .2s ease; }
+.main-nav a:hover,.text-link:hover,.site-footer a:hover { opacity:.55; }
+.contact-pill { justify-self:end; border:1px solid var(--ink); border-radius:99px; padding:10px 17px; font-size:13px; display:flex; gap:12px; align-items:center; }
+.menu-toggle { display:none; }
+.hero { padding:24px clamp(24px,4.3vw,64px) 0; }
+.intro { font-size:15px; line-height:1.45; letter-spacing:-.5px; max-width:290px; margin:0; }
+.hero-main { min-height:540px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(250px,.75fr); gap:30px; align-items:end; padding:72px 0 44px; }
+.hero-copy { padding-bottom:4px; }
+.eyebrow { font-size:10px; letter-spacing:1.6px; font-weight:700; color:#777; margin:0 0 18px; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-size:clamp(58px,8.2vw,116px); line-height:.91; letter-spacing:-.09em; font-weight:600; margin:0 0 26px; }
+h1 span:not(.period) { letter-spacing:-.1em; }
+.hero-description { max-width:440px; color:var(--muted); line-height:1.7; font-size:14px; margin-bottom:25px; }
+.hero-actions { display:flex; gap:24px; align-items:center; }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:22px; padding:14px 18px; font-size:12px; font-weight:600; border-radius:99px; transition:transform .2s ease, background .2s ease; }
+.button:hover { transform:translateY(-2px); }
+.button-dark { color:#fff; background:var(--ink); }
+.text-link { font-size:12px; font-weight:600; }
+.portrait-card { width:100%; max-width:340px; justify-self:end; }
+.portrait-art { aspect-ratio: .92; position:relative; overflow:hidden; background:#e8e9e5; display:flex; align-items:center; justify-content:center; }
+.portrait-art::before { content:""; position:absolute; width:75%; height:75%; border:1px solid rgba(20,20,20,.14); border-radius:50%; }
+.portrait-art::after { content:""; position:absolute; inset:0; background:linear-gradient(145deg,transparent 40%,rgba(0,0,0,.07)); }
+.portrait-small,.portrait-role { position:absolute; z-index:1; font-size:9px; letter-spacing:1.4px; line-height:1.5; font-weight:600; }
+.portrait-small { top:20px; left:20px; }
+.portrait-role { right:20px; bottom:20px; text-align:right; }
+.portrait-monogram { z-index:1; font-size:clamp(78px,10vw,140px); font-weight:600; letter-spacing:-.13em; line-height:1; }
+.portrait-orbit { position:absolute; width:130%; height:34%; border:1px solid rgba(20,20,20,.18); border-radius:50%; transform:rotate(-35deg); }
+.orbit-one { top:23%; left:-15%; }.orbit-two { bottom:15%; left:-15%; transform:rotate(35deg); }
+.portrait-caption { margin:12px 0 0; display:flex; gap:12px; color:#777; font-size:10px; }
+.portrait-caption span { color:var(--ink); }
+.skills-strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:12px; overflow:hidden; }
+.skills-strip span { flex:0 0 auto; border-radius:99px; padding:11px 17px; background:#f2f2f0; font-size:11px; font-weight:600; }
+.section { padding:120px clamp(24px,4.3vw,64px); }
+.section-heading { margin-bottom:42px; }
+.section-heading h2,.contact-section h2 { font-size:clamp(42px,6vw,76px); line-height:.98; letter-spacing:-.075em; font-weight:600; margin:0; }
+.section-heading h2 span,.contact-section h2 span { color:#969691; }
+.section-note { color:var(--muted); font-size:13px; margin:18px 0 0; }
+.project-card { display:grid; grid-template-columns:1.08fr 1fr; border:1px solid var(--line); }
+.project-preview { min-height:360px; position:relative; overflow:hidden; background:#f0f0ec; padding:18px; }
+.browser-bar { height:27px; display:flex; align-items:center; gap:5px; border-bottom:1px solid #d9d9d3; padding-bottom:13px; }
+.browser-bar i { width:6px; height:6px; border-radius:50%; background:#c5c5be; }
+.browser-bar span { margin-left:10px; font-size:8px; color:#7a7a74; }
+.preview-content { position:absolute; inset:24% 12% 15%; background:#fff; padding:10%; box-shadow:0 14px 40px #0000000b; }
+.preview-label { font-size:8px; letter-spacing:1px; color:#777; }
+.preview-lines { margin-top:22px; display:grid; gap:8px; }
+.preview-lines b { height:12px; width:85%; background:#171717; }
+.preview-lines b:nth-child(2) { width:62%; }.preview-lines b:nth-child(3) { width:40%; }
+.preview-shapes { display:flex; gap:8px; margin-top:24px; }
+.preview-shapes span { height:56px; flex:1; background:#dfe5d5; }
+.preview-shapes span:nth-child(2) { background:#eae7e0; }.preview-shapes span:nth-child(3) { background:#c6c8bd; }
+.preview-index { position:absolute; bottom:18px; right:18px; font-size:9px; letter-spacing:1px; }
+.project-info { padding:clamp(24px,4vw,52px); display:flex; flex-direction:column; justify-content:center; }
+.project-category { color:#777; font-size:9px; font-weight:700; letter-spacing:1.5px; margin-bottom:12px; }
+.project-info h3 { font-size:clamp(26px,3vw,38px); letter-spacing:-1.8px; margin-bottom:18px; }
+.project-info > p { color:var(--muted); line-height:1.75; font-size:13px; max-width:390px; }
+.project-bottom { display:flex; justify-content:space-between; gap:16px; align-items:end; margin-top:20px; }
+.tag-list { display:flex; gap:7px; flex-wrap:wrap; }
+.tag-list span { border:1px solid var(--line); padding:6px 9px; border-radius:99px; color:#666; font-size:9px; }
+.round-link { width:40px; height:40px; display:grid; place-items:center; flex:0 0 auto; border:1px solid var(--ink); border-radius:50%; font-size:17px; transition:background .2s,color .2s; }
+.round-link:hover { background:var(--ink); color:white; }
+.work-disclaimer { color:#858580; font-size:11px; line-height:1.6; margin:18px 0 0; }
+.about-section { display:grid; grid-template-columns:1fr 1fr; gap:8%; background:var(--soft); }
+.about-section .section-heading { margin:0; }
+.about-content { padding-top:8px; max-width:520px; }
+.about-lead { font-size:clamp(22px,2.7vw,34px); line-height:1.25; letter-spacing:-1px; }
+.about-content > p:not(.about-lead) { color:var(--muted); font-size:13px; line-height:1.8; }
+.education-card { display:flex; gap:17px; border-top:1px solid #deded9; margin-top:40px; padding-top:24px; }
+.education-icon { font-size:24px; }
+.education-card .eyebrow { margin-bottom:10px; }
+.education-card h3 { font-size:16px; line-height:1.4; margin-bottom:6px; }
+.education-card p:not(.eyebrow) { color:#777; font-size:12px; margin-bottom:6px; }
+.education-card .education-meta { color:var(--ink); font-weight:600; }
+.skill-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.skill-item { padding:24px 20px 28px 0; }
+.skill-item + .skill-item { border-left:1px solid var(--line); padding-left:20px; }
+.skill-number { color:#999; font-size:10px; }
+.skill-item h3 { font-size:17px; letter-spacing:-.5px; margin:28px 0 10px; }
+.skill-item p { font-size:12px; line-height:1.7; color:var(--muted); margin:0; }
+.experience-section { background:#fafaf8; }
+.timeline { border-top:1px solid var(--line); }
+.timeline-item { display:grid; grid-template-columns:220px 1fr; gap:40px; padding:30px 0; border-bottom:1px solid var(--line); }
+.timeline-date { font-size:10px; letter-spacing:1px; color:#777; padding-top:7px; }
+.timeline-detail h3 { font-size:22px; letter-spacing:-.7px; margin-bottom:5px; }
+.timeline-detail h3 span { font-size:15px; font-weight:400; margin-left:5px; }
+.company { font-size:12px; font-weight:600; margin-bottom:13px; }
+.timeline-detail > p:not(.company) { color:var(--muted); font-size:12px; line-height:1.75; max-width:690px; }
+.contact-section { background:#171717; color:#fff; padding:100px clamp(24px,4.3vw,64px) 35px; }
+.contact-section .eyebrow { color:#aaa; }
+.contact-section h2 { font-size:clamp(48px,7.5vw,94px); }
+.contact-section > p:not(.eyebrow) { color:#b7b7b7; font-size:13px; line-height:1.7; margin:24px 0; }
+.button-light { background:#fff; color:#171717; }
+.contact-details { margin-top:95px; border-top:1px solid #3b3b3b; padding-top:22px; display:flex; gap:28px; flex-wrap:wrap; color:#c5c5c5; font-size:11px; }
+.contact-details a:hover { color:#fff; }
+.site-footer { padding:24px clamp(24px,4.3vw,64px); display:flex; align-items:center; gap:25px; flex-wrap:wrap; }
+.site-footer .wordmark { font-size:21px; }
+.site-footer p,.site-footer a:not(.wordmark) { color:#777; font-size:10px; margin:0; }
+.site-footer .copyright { margin-left:auto; }
+@media (min-width:1500px) { .hero-main { min-height:600px; } }
+@media (max-width:900px) {
+  .page-shell { width:calc(100% - 32px); margin:24px auto; }
+  .hero-main { min-height:0; grid-template-columns:1.25fr .75fr; padding-top:78px; gap:24px; }
+  h1 { font-size:clamp(52px,8.5vw,78px); }
+  .skills-strip { justify-content:flex-start; overflow-x:auto; padding:14px 0; }
+  .section { padding-top:85px; padding-bottom:85px; }
+  .project-preview { min-height:310px; }
+  .skill-grid { grid-template-columns:repeat(2,1fr); }
+  .skill-item:nth-child(3) { border-left:0; padding-left:0; border-top:1px solid var(--line); }
+  .skill-item:nth-child(4) { border-top:1px solid var(--line); }
+  .timeline-item { grid-template-columns:160px 1fr; gap:25px; }
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);transition:background .3s}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-.mono{font-family:var(--mono);font-size:.8125rem;letter-spacing:.02em;color:var(--mute)}
-.chip{display:inline-block;font-family:var(--mono);font-size:.75rem;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-</style>
+@media (max-width:620px) {
+  .page-shell { width:100%; margin:0; }
+  .site-header { height:76px; grid-template-columns:1fr auto auto; gap:16px; padding:0 22px; }
+  .wordmark { font-size:25px; }
+  .menu-toggle { display:flex; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:white; flex-direction:column; justify-content:center; align-items:center; gap:5px; cursor:pointer; }
+  .menu-toggle span { width:13px; height:1px; background:var(--ink); }
+  .main-nav { display:none; position:absolute; top:66px; left:16px; right:16px; padding:20px; border:1px solid var(--line); background:#fff; box-shadow:0 16px 30px #0000000d; flex-direction:column; gap:18px; }
+  .main-nav.is-open { display:flex; }
+  .contact-pill { padding:9px 12px; font-size:11px; }
+  .hero { padding:20px 22px 0; }
+  .intro { font-size:13px; }
+  .hero-main { display:flex; flex-direction:column; align-items:stretch; padding:66px 0 30px; gap:36px; }
+  .hero-copy { order:1; }
+  .portrait-card { order:2; width:72%; max-width:290px; align-self:flex-end; }
+  h1 { font-size:clamp(55px,13vw,78px); }
+  .eyebrow { font-size:9px; }
+  .hero-description { font-size:13px; }
+  .skills-strip { min-height:65px; gap:8px; }
+  .skills-strip span { font-size:10px; padding:10px 13px; }
+  .section { padding:76px 22px; }
+  .section-heading { margin-bottom:30px; }
+  .section-heading h2 { font-size:clamp(43px,11vw,62px); }
+  .project-card { grid-template-columns:1fr; }
+  .project-preview { min-height:280px; }
+  .project-info { padding:25px 22px; }
+  .project-info h3 { font-size:30px; }
+  .about-section { grid-template-columns:1fr; gap:35px; }
+  .about-content { padding:0; }
+  .about-lead { font-size:26px; }
+  .skill-grid { grid-template-columns:1fr 1fr; }
+  .skill-item { padding:20px 14px 24px 0; }
+  .skill-item + .skill-item { padding-left:14px; }
+  .skill-item:nth-child(3) { padding-left:0; }
+  .skill-item h3 { font-size:15px; margin-top:24px; }
+  .skill-item p { font-size:11px; }
+  .timeline-item { grid-template-columns:1fr; gap:12px; padding:24px 0; }
+  .timeline-date { font-size:9px; }
+  .timeline-detail h3 { font-size:20px; }
+  .contact-section { padding:76px 22px 28px; }
+  .contact-section h2 { font-size:clamp(46px,12vw,70px); }
+  .contact-details { margin-top:65px; flex-direction:column; gap:13px; }
+  .site-footer { padding:22px; gap:13px 20px; }
+  .site-footer .copyright { margin-left:0; width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  </style>
 </head>
 <body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Jhon Maglana home">JM<span>.</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#work">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <a class="contact-pill" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </header>
 
-<style>
-.nav{position:sticky;top:0;z-index:10;background:rgba(19,25,23,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
-.logo{font-family:var(--mono);font-size:.875rem;text-decoration:none}
-.logo b{color:var(--accent);font-weight:500}
-.nav nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav nav a{font-family:var(--mono);font-size:.8125rem;color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:99px;transition:color .2s,background .2s}
-.nav nav a:hover{color:var(--ink);background:var(--panel)}
-.nav nav a.hire{background:var(--accent);color:var(--on-accent);font-weight:500}
-.nav nav a.hire:hover{background:var(--accent);filter:brightness(1.08);color:var(--on-accent)}
-</style>
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top"><b>~/</b>jhon-maglana</a>
-    <nav aria-label="Sections">
-      <a href="#why">Why me</a><a href="#elevate">For your team</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="hire" href="#contact">Hire me</a>
-    </nav>
-  </div>
-</header>
+    <main>
+      <section class="hero" id="home">
+        <p class="intro">Hi, I’m Jhon Gabriel Maglana.<br>Front-End Developer &amp; Web Designer.<br>Creating clean, responsive digital experiences.</p>
+        <div class="hero-main">
+          <div class="hero-copy">
+            <p class="eyebrow">FRONT-END DEVELOPMENT · UI/UX DESIGN</p>
+            <h1>Web Design <span>&amp;</span><br>Development<span class="period">.</span></h1>
+            <p class="hero-description">I turn thoughtful designs into functional, user-friendly websites with a focus on clarity, usability, and responsive layouts.</p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="portrait-card" aria-label="Profile monogram placeholder">
+            <div class="portrait-art">
+              <span class="portrait-small">JHON GABRIEL</span>
+              <span class="portrait-monogram">JM</span>
+              <span class="portrait-role">DEVELOPER<br>DESIGNER</span>
+              <span class="portrait-orbit orbit-one"></span>
+              <span class="portrait-orbit orbit-two"></span>
+            </div>
+            <p class="portrait-caption"><span>01 /</span> Independent thinking. Intentional design.</p>
+          </div>
+        </div>
+        <div class="skills-strip" aria-label="Core skills">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>Figma</span><span>WordPress</span><span>Git &amp; GitHub</span>
+        </div>
+      </section>
 
-<style>
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding:72px 0 56px}
-.status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:6px 14px;margin-bottom:26px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.hero h1{font-weight:700;font-size:clamp(2.5rem,6vw,4.9rem);line-height:.98;letter-spacing:-.035em}
-.hero h1 span{color:var(--accent)}
-.roles{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
-.roles .chip{color:var(--ink);background:var(--panel);border-color:var(--line)}
-.hero .intro{max-width:36em;font-size:1.15rem;color:var(--mute);margin:22px 0 0}
-.hero .intro strong{color:var(--ink);font-weight:600}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{font-family:var(--mono);font-size:.875rem;font-weight:500;padding:13px 22px;border-radius:10px;border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.solid:hover{filter:brightness(1.08)}
+      <section class="section work-section" id="work">
+        <div class="section-heading">
+          <p class="eyebrow">A SELECTION OF MY WORK</p>
+          <h2>Selected <span>work.</span></h2>
+          <p class="section-note">Personal web projects and practice work.</p>
+        </div>
+        <article class="project-card">
+          <div class="project-preview preview-one">
+            <div class="browser-bar"><i></i><i></i><i></i><span>personal-web-project</span></div>
+            <div class="preview-content">
+              <span class="preview-label">WEB DEVELOPMENT</span>
+              <div class="preview-lines"><b></b><b></b><b></b></div>
+              <div class="preview-shapes"><span></span><span></span><span></span></div>
+            </div>
+            <span class="preview-index">PROJECT 01</span>
+          </div>
+          <div class="project-info">
+            <div><p class="project-category">PERSONAL PROJECTS</p><h3>Personal Web Projects</h3></div>
+            <p>Project work using HTML, CSS, JavaScript, Bootstrap, WordPress, and Figma. Visit GitHub to explore the work currently available there.</p>
+            <div class="project-bottom">
+              <div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span></div>
+              <a class="round-link" href="https://github.com/gab0011" target="_blank" rel="noreferrer" aria-label="View GitHub projects">↗</a>
+            </div>
+          </div>
+        </article>
+        <p class="work-disclaimer">Only the personal-project information listed in my CV is shown here. More individual project cards can be added as project details and screenshots are ready.</p>
+      </section>
 
-.glance{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:18px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-.g-top{display:flex;align-items:center;gap:14px}
-.g-top b{display:block;font-family:var(--display);font-size:1.15rem}
-.av2{width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
-.glance dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:.95rem}
-.glance dt{color:var(--mute);font-family:var(--mono);font-size:.78rem;padding-top:3px}
-.glance dd{margin:0}
-.glance .btn{text-align:center}
-@media (max-width:880px){.hero{grid-template-columns:1fr;padding-top:48px}}
-</style>
-<main id="top">
-<section class="wrap hero" aria-labelledby="name">
-  <div>
-    <div class="status mono"><span class="dot" aria-hidden="true"></span>Open to new roles · Quezon City, Philippines</div>
-    <h1 id="name">Technology that works, <span>people who feel supported.</span></h1>
-    <p class="intro">I'm <strong>Jhon Gabriel Maglana</strong>, an IT support specialist who also builds websites and designs interfaces. I resolve problems fast, explain them clearly and help teams keep moving.</p>
-    <div class="roles"><span class="chip">IT support</span><span class="chip">Web developer</span><span class="chip">UI/UX designer</span><span class="chip">Customer support</span></div>
-    <div class="cta">
-      <a class="btn solid" href="#contact">Let's talk</a>
-      <a class="btn" href="#elevate">How I can help your company</a>
-    </div>
-  </div>
-  <aside class="glance" aria-label="At a glance">
-    <div class="g-top"><span class="av2" aria-hidden="true">JM</span><div><b>Jhon Gabriel Maglana</b><span class="mono">IT support specialist</span></div></div>
-    <dl>
-      <dt>Based in</dt><dd>Quezon City, Philippines</dd>
-      <dt>Education</dt><dd>BS information technology, cum laude</dd>
-      <dt>Strengths</dt><dd>Troubleshooting, ticketing, web development, UI/UX design</dd>
-      <dt>Status</dt><dd>Open to new roles</dd>
-    </dl>
-    <a class="btn solid" href="#contact">Contact me</a>
-  </aside>
-</section>
+      <section class="section about-section" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">A LITTLE ABOUT ME</p>
+          <h2>Design-minded.<br><span>Detail-focused.</span></h2>
+        </div>
+        <div class="about-content">
+          <p class="about-lead">I’m a Front-End Developer and Web Designer based in Quezon City, Philippines.</p>
+          <p>My work brings together front-end development and UI/UX design. I enjoy translating design concepts into responsive web pages, maintaining consistent visual systems, and refining interfaces for usability across screen sizes.</p>
+          <div class="education-card">
+            <span class="education-icon">✳</span>
+            <div><p class="eyebrow">EDUCATION</p><h3>Bachelor of Science in Information Technology</h3><p>Polytechnic University of the Philippines</p><p class="education-meta">Graduated Cum Laude · June 2024</p></div>
+          </div>
+        </div>
+      </section>
 
-<style>
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding-bottom:64px}
-.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.stat b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1.1;letter-spacing:-.02em;color:var(--accent);font-weight:700}
-.stat span{color:var(--mute);font-size:.95rem}
-</style>
-<div class="wrap stats">
-  <div class="stat"><b>Cum laude</b><span>BS information technology</span></div>
-  <div class="stat"><b>95%</b><span>first-call resolution on laptop repairs</span></div>
-  <div class="stat"><b>4 roles</b><span>across IT support and customer service</span></div>
-  <div class="stat"><b>Team lead</b><span>head developer in college</span></div>
-</div>
+      <section class="section skills-section">
+        <div class="section-heading">
+          <p class="eyebrow">TOOLS OF THE TRADE</p>
+          <h2>Skills &amp; <span>toolkit.</span></h2>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-item"><span class="skill-number">01</span><h3>Front-End</h3><p>HTML5, CSS3, JavaScript, Bootstrap</p></div>
+          <div class="skill-item"><span class="skill-number">02</span><h3>Web Development</h3><p>Responsive web design, website maintenance, cross-browser compatibility</p></div>
+          <div class="skill-item"><span class="skill-number">03</span><h3>UI/UX Design</h3><p>Figma, wireframing, prototyping, user interface design</p></div>
+          <div class="skill-item"><span class="skill-number">04</span><h3>Workflow</h3><p>WordPress, Git, GitHub, debugging, troubleshooting, interface optimization</p></div>
+        </div>
+      </section>
 
-<style>
-.sec{padding:72px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.sec-head h2{font-weight:700;font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-.03em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.lead{max-width:44em;color:var(--mute);font-size:1.1rem;margin:0 0 36px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card h3{font-weight:700;font-size:1.45rem;letter-spacing:-.02em}
-.card p{margin:0;color:var(--mute)}
-.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.card li{padding-left:20px;position:relative}
-.card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--accent)}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent);font-family:var(--mono);font-weight:500}
-</style>
-<section class="wrap sec" id="why" aria-labelledby="hl-h">
-  <div class="sec-head"><h2 id="hl-h">Why work with me</h2><span class="mono">build, design, debug</span></div>
-  <p class="lead">Most people in support can fix a problem. Fewer can also design the experience and build the tool. I bring all three, plus the patience to explain it well.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="ico" aria-hidden="true">&lt;/&gt;</div>
-      <h3>I build</h3>
-      <p>I was head developer of my team at Polytechnic University of the Philippines, where I led the creation of an application and a website app. I have built more website projects since.</p>
-      <ul><li>Application development</li><li>Website building</li><li>Team leadership</li></ul>
-    </article>
-    <article class="card">
-      <div class="ico" aria-hidden="true">◐</div>
-      <h3>I design</h3>
-      <p>I have experience as a UI/UX designer. I think about who uses a page, what they need first and how to make the path clear, from wireframe to finished layout.</p>
-      <ul><li>Wireframing and layout</li><li>Usability and clarity</li><li>Design-to-code handoff</li></ul>
-    </article>
-    <article class="card">
-      <div class="ico" aria-hidden="true">✦</div>
-      <h3>I fix and learn</h3>
-      <p>I like repairing and debugging, and I understand how AI is trained and how to use it. I find the root cause, fix it, document it and pick up new tools quickly.</p>
-      <ul><li>Root-cause troubleshooting</li><li>Knowledge of AI training</li><li>Daily use of AI tools</li></ul>
-    </article>
-  </div>
-</section>
+      <section class="section experience-section" id="experience">
+        <div class="section-heading">
+          <p class="eyebrow">WHERE I’VE WORKED</p>
+          <h2>Professional <span>experience.</span></h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-date">JUN 2026 — NOV 2026</div><div class="timeline-detail"><h3>Front-end Developer <span>↗</span></h3><p class="company">MyBusyBee Inc.</p><p>Developed and maintained responsive interfaces, translated designs into functional pages, addressed front-end issues, and used Git/GitHub for version control.</p><div class="tag-list"><span>HTML/CSS</span><span>JavaScript</span><span>Bootstrap</span><span>GitHub</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-date">APR 2025 — NOV 2025</div><div class="timeline-detail"><h3>UI/UX Designer <span>↗</span></h3><p class="company">Silicon Valley Computer Group Philippines</p><p>Designed interface layouts, applied usability and accessibility principles, maintained visual consistency, and refined designs with team feedback.</p><div class="tag-list"><span>UI/UX</span><span>Interface Design</span><span>Prototyping</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-date">NOV 2024 — MAR 2025</div><div class="timeline-detail"><h3>Web Developer <span>↗</span></h3><p class="company">Optum</p><p>Assisted with web page development and maintenance, implemented layouts and interactive elements, and improved responsiveness and cross-browser compatibility.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+          <article class="timeline-item"><div class="timeline-date">JUL 2024 — SEP 2024</div><div class="timeline-detail"><h3>Web Developer <span>↗</span></h3><p class="company">Wisetech Solutions</p><p>Developed and updated web pages, implemented responsive layouts, tested features, resolved styling issues, and supported website maintenance.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+        </div>
+      </section>
 
-<style>
-.elev{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,44px)}
-.elev h3{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.025em;max-width:24em}
-.elev>p{color:var(--mute);max-width:44em;margin:14px 0 0;font-size:1.1rem}
-.elev>p strong{color:var(--ink);font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.two>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
-.two h4{margin:0 0 12px;font-family:var(--mono);font-weight:500;font-size:.8125rem;letter-spacing:.04em;color:var(--accent)}
-.two ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.two li{padding-left:22px;position:relative}
-.two li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-size:.9rem}
-.two li b{font-weight:600}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
-</style>
-<section class="wrap sec" id="elevate" aria-labelledby="el-h">
-  <div class="sec-head"><h2 id="el-h">How I can help your company</h2><span class="mono">for the business and its people</span></div>
-  <div class="elev">
-    <h3>I want to take part in your company's growth, not just fill a seat.</h3>
-    <p>I'm interested in joining a team where my skills make a real difference. With <strong>technical support, web development, UI/UX design and customer service</strong> in one person, I can help your systems run smoothly, your customers feel looked after and your people do their best work.</p>
-    <div class="two">
-      <div>
-        <h4>For the company</h4>
-        <ul>
-          <li><b>Faster resolutions.</b> I reached a 95% first-call resolution rate on laptop repairs.</li>
-          <li><b>Fewer surprises.</b> I monitor uptime and alerts, escalate early and write clear outage notices.</li>
-          <li><b>A better web presence.</b> I can design and build pages that are clear and easy to use.</li>
-          <li><b>Cleaner processes.</b> I log tickets, document fixes and coordinate with developers and partners.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>For the people</h4>
-        <ul>
-          <li><b>Patient help for teammates and clients.</b> I explain things plainly, without jargon.</li>
-          <li><b>Reliable collaboration.</b> I have led a development team and worked with branches, telco partners and developers.</li>
-          <li><b>Shared know-how.</b> I document what I learn so others can solve it faster next time.</li>
-          <li><b>Modern tools.</b> I bring AI technologies into everyday work to save time.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="cta"><a class="btn solid" href="#contact">Start a conversation</a><a class="btn" href="#experience">See my experience</a></div>
-  </div>
-</section>
+      <section class="contact-section" id="contact">
+        <p class="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p>
+        <h2>Let’s make something<br><span>meaningful.</span></h2>
+        <p>For professional opportunities and collaboration, feel free to get in touch.</p>
+        <a class="button button-light" href="mailto:maglana.gabriel11.19@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        <div class="contact-details">
+          <a href="mailto:maglana.gabriel11.19@gmail.com">maglana.gabriel11.19@gmail.com</a>
+          <a href="https://github.com/gab0011" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <span>Quezon City, Philippines</span>
+        </div>
+      </section>
+    </main>
 
-<style>
-.plink{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--mono);font-size:.84rem;font-weight:500;padding:9px 16px;border-radius:9px;background:var(--accent);color:var(--on-accent);text-decoration:none;transition:filter .2s,transform .2s}
-.plink:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.sub{font-family:var(--mono);font-size:.8rem;color:var(--accent);margin:34px 0 14px;letter-spacing:.03em}
-.sub:first-of-type{margin-top:0}
-</style>
-<style>
-.proj{padding:0;overflow:hidden}
-.thumb{height:170px;background:var(--bg);border-bottom:1px solid var(--line);padding:18px;display:grid;gap:8px;align-content:start}
-.thumb .bar{height:9px;border-radius:5px;background:var(--line)}
-.thumb .bar.a{background:var(--accent);width:36%}
-.thumb .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.thumb .g2{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
-.thumb .b{height:44px;border-radius:7px;background:var(--panel);border:1px solid var(--line)}
-.thumb .b.hl{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
-.thumb .nav-m{display:flex;gap:6px}
-.thumb .nav-m i{height:8px;width:28px;border-radius:4px;background:var(--line)}
-.thumb .nav-m i:first-child{background:var(--warm);width:18px}
-.proj .body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px}
-.tags{display:flex;gap:8px;flex-wrap:wrap}
-.process{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;align-items:center}
-.process span.step{font-family:var(--mono);font-size:.8125rem;padding:8px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
-.process span.step:nth-child(odd){border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.process .arr{color:var(--mute)}
-</style>
-<section class="wrap sec" id="projects" aria-labelledby="pr-h">
-  <div class="sec-head"><h2 id="pr-h">Projects</h2><span class="mono">mostly websites</span></div>
-  <p class="lead">Working demos you can click through, plus team and personal builds from my studies. I treat each one as design and engineering together, so it looks right and works right.</p>
-  <h3 class="sub">Live demo projects</h3>
-  <div class="cards">
-    <article class="card proj">
-      <div class="thumb" aria-hidden="true"><div class="nav-m"><i></i><i></i><i></i><i></i></div><div class="g3"><div class="b hl"></div><div class="b"></div><div class="b"></div></div><div class="g2"><div class="b"></div><div class="b hl"></div></div></div>
-      <div class="body">
-        <h3>Helpdesk lite: ticketing system</h3>
-        <p>A working IT helpdesk app. Create tickets with priority and due times, escalate or resolve them, search a knowledge base and follow a guided troubleshooter that opens a pre-filled ticket. Built from my IT support experience.</p>
-        <div class="tags"><span class="chip">Ticketing</span><span class="chip">Escalation</span><span class="chip">Knowledge base</span><span class="chip">JavaScript</span></div>
-        <a class="plink" href="https://helpdesk-lite-chi.vercel.app/" rel="noopener">Open live demo ↗</a>
-      </div>
-    </article>
-    <article class="card proj">
-      <div class="thumb" aria-hidden="true"><div class="nav-m"><i></i><i></i><i></i><i></i></div><div class="g3"><div class="b"></div><div class="b hl"></div><div class="b"></div></div><div class="g3"><div class="b"></div><div class="b"></div><div class="b hl"></div></div></div>
-      <div class="body">
-        <h3>PeopleHub HR: HR management system</h3>
-        <p>A working HR system. Browse and add employees, file and approve leave with balances, clock people in and out, and move candidates through a hiring pipeline.</p>
-        <div class="tags"><span class="chip">Employee records</span><span class="chip">Leave approval</span><span class="chip">Attendance</span><span class="chip">Hiring</span></div>
-        <a class="plink" href="https://peoplehub-hr-nu.vercel.app/" rel="noopener">Open live demo ↗</a>
-      </div>
-    </article>
+    <footer class="site-footer">
+      <a class="wordmark" href="#home">JM<span>.</span></a>
+      <p>Designed &amp; built with care.</p>
+      <a href="#home">Back to top ↑</a>
+      <p class="copyright">© <span id="year"></span> Jhon Maglana</p>
+    </footer>
   </div>
-  <h3 class="sub">College and website projects</h3>
-  <div class="cards">
-    <article class="card proj">
-      <div class="thumb" aria-hidden="true"><div class="nav-m"><i></i><i></i><i></i></div><div class="bar a"></div><div class="g2"><div class="b hl"></div><div class="b"></div></div><div class="g3"><div class="b"></div><div class="b"></div><div class="b"></div></div></div>
-      <div class="body">
-        <h3>College website app</h3>
-        <p>A website application built with my college team, where I served as head developer, owning the build and guiding teammates.</p>
-        <div class="tags"><span class="chip">Web app</span><span class="chip">Team lead</span><span class="chip">Polytechnic University of the Philippines</span></div>
-      </div>
-    </article>
-    <article class="card proj">
-      <div class="thumb" aria-hidden="true"><div class="bar a" style="width:28%"></div><div class="g3"><div class="b hl"></div><div class="b"></div><div class="b"></div></div><div class="g2"><div class="b"></div><div class="b hl"></div></div></div>
-      <div class="body">
-        <h3>College application</h3>
-        <p>A software application created by the same team under my lead, from planning and design through testing and fixes.</p>
-        <div class="tags"><span class="chip">Application</span><span class="chip">Debugging</span><span class="chip">Team lead</span></div>
-      </div>
-    </article>
-    <article class="card proj">
-      <div class="thumb" aria-hidden="true"><div class="nav-m"><i></i><i></i></div><div class="g2"><div class="b hl" style="height:70px"></div><div class="b" style="height:70px"></div></div><div class="bar" style="width:70%"></div><div class="bar a"></div></div>
-      <div class="body">
-        <h3>More website builds</h3>
-        <p>Additional website projects where I handled layout and interface design as well as the code, focused on clear structure and easy navigation.</p>
-        <div class="tags"><span class="chip">Websites</span><span class="chip">UI/UX</span><span class="chip">Front end</span></div>
-      </div>
-    </article>
-  </div>
-  <div class="process" aria-label="How I work">
-    <span class="mono">How I work</span>
-    <span class="step">Understand</span><span class="arr">→</span><span class="step">Wireframe</span><span class="arr">→</span><span class="step">Design</span><span class="arr">→</span><span class="step">Build</span><span class="arr">→</span><span class="step">Test and debug</span>
-  </div>
-</section>
+  <script>
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#main-nav");
 
-<style>
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px}
-.panel h3{font-weight:700;font-size:1.5rem;letter-spacing:-.02em;margin-bottom:6px}
-.panel .mono{display:block;margin-bottom:16px}
-.panel p{color:var(--mute);margin:0 0 14px}
-.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-.panel li{padding-left:20px;position:relative}
-.panel li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--warm)}
-@media (max-width:760px){.split{grid-template-columns:1fr}}
-</style>
-<section class="wrap sec" id="support" aria-labelledby="su-h">
-  <div class="sec-head"><h2 id="su-h">Support experience</h2><span class="mono">people and technology</span></div>
-  <p class="lead">Two kinds of support: helping people through a conversation, and fixing technology behind the scenes.</p>
-  <div class="split">
-    <div class="panel">
-      <h3>Customer support at Optum</h3>
-      <span class="mono">Provider service advocate · Nov 2024 – Mar 2025</span>
-      <p>I helped healthcare providers with their concerns and gave website technical support, so they could get answers and keep working.</p>
-      <ul>
-        <li>Handled provider calls on benefits, eligibility and authorization</li>
-        <li>Explained coverage and procedures clearly and accurately</li>
-        <li>Guided providers through website and portal issues</li>
-        <li>Stayed calm and clear when the question was urgent</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Technical support in IT</h3>
-      <span class="mono">Silicon Valley Computer Group · MyBusyBee Inc.</span>
-      <p>Hands-on and remote support across devices, messaging services and payments.</p>
-      <ul>
-        <li>Component-level laptop repair, 95% first-call resolution</li>
-        <li>After-service support for Acer, Apple and Xiaomi clients</li>
-        <li>Ticketing, escalation and documentation in Zammad</li>
-        <li>Uptime monitoring, outage notices and telco coordination</li>
-        <li>SMS sender ID and payment gateway support</li>
-      </ul>
-    </div>
-  </div>
-</section>
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  });
 
-<style>
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
-.filters button{font-family:var(--mono);font-size:.8125rem;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
-.filters button:hover{color:var(--ink);border-color:var(--accent)}
-.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
-.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.skill{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.skill b{font-weight:600}
-.skill span{font-family:var(--mono);font-size:.72rem;color:var(--mute);}
-.skill[hidden]{display:none}
-</style>
-<section class="wrap sec" id="skills" aria-labelledby="sk-h">
-  <div class="sec-head"><h2 id="sk-h">Skills</h2><span class="mono">filter by area</span></div>
-  <div class="filters" role="group" aria-label="Filter skills">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="build" aria-pressed="false">Web and design</button>
-    <button type="button" data-f="people" aria-pressed="false">Customer support</button>
-    <button type="button" data-f="it" aria-pressed="false">IT and infrastructure</button>
-  </div>
-  <div class="skills" id="skill-grid">
-    <div class="skill" data-c="build"><b>Web development</b><span>Web and design</span></div>
-    <div class="skill" data-c="build"><b>UI/UX design</b><span>Web and design</span></div>
-    <div class="skill" data-c="build"><b>Wireframing</b><span>Web and design</span></div>
-    <div class="skill" data-c="build"><b>Application development</b><span>Web and design</span></div>
-    <div class="skill" data-c="build"><b>AI training knowledge</b><span>Web and design</span></div>
-    <div class="skill" data-c="build"><b>Debugging</b><span>Web and design</span></div>
-    <div class="skill" data-c="people"><b>Provider and client support</b><span>Customer support</span></div>
-    <div class="skill" data-c="people"><b>Website technical support</b><span>Customer support</span></div>
-    <div class="skill" data-c="people"><b>Phone support</b><span>Customer support</span></div>
-    <div class="skill" data-c="people"><b>Benefits and authorization queries</b><span>Customer support</span></div>
-    <div class="skill" data-c="people"><b>Outage communication</b><span>Customer support</span></div>
-    <div class="skill" data-c="people"><b>Communication</b><span>Customer support</span></div>
-    <div class="skill" data-c="it"><b>Hardware troubleshooting</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Laptop component repair</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Network configuration, VLAN</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Zammad ticketing</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Microsoft 365</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Incident management</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Uptime and alert monitoring</b><span>IT and infrastructure</span></div>
-    <div class="skill" data-c="it"><b>Cybersecurity fundamentals</b><span>IT and infrastructure</span></div>
-  </div>
-</section>
-
-<style>
-.job{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:8px 28px;padding:26px 0;border-top:1px solid var(--line)}
-.job:last-child{border-bottom:1px solid var(--line)}
-.job h3{font-weight:600;font-size:1.3rem;font-family:var(--body)}
-.job p{margin:6px 0 0;color:var(--mute);max-width:46em}
-@media (max-width:560px){.job{grid-template-columns:1fr}}
-</style>
-<section class="wrap sec" id="experience" aria-labelledby="exp-h">
-  <div class="sec-head"><h2 id="exp-h">Experience and education</h2><span class="mono">newest first</span></div>
-  <div class="job"><span class="mono">Jun 2026 – Nov 2026</span><div><h3>IT support, MyBusyBee Inc.</h3><p>First-line support for SMS clients, payment gateway investigations, uptime and alert monitoring, sender ID management, scheduled maintenance with developers, client outage notices, and ticket logging and escalation.</p></div></div>
-  <div class="job"><span class="mono">Apr 2025 – Nov 2025</span><div><h3>IT coordinator, Silicon Valley Computer Group Philippines</h3><p>Laptop diagnosis and repair with a 95% first-call resolution rate, after-service support for Acer, Apple and Xiaomi clients, and warranty claims with nationwide branches.</p></div></div>
-  <div class="job"><span class="mono">Nov 2024 – Mar 2025</span><div><h3>Provider service advocate, Optum</h3><p>Supported healthcare providers with their concerns and gave website technical support, including benefits, eligibility and authorization questions.</p></div></div>
-  <div class="job"><span class="mono">Jul 2024 – Sep 2024</span><div><h3>IT support, Wisetech Solutions</h3></div></div>
-  <div class="job"><span class="mono">Graduated Jun 25, 2024</span><div><h3>BS information technology, Polytechnic University of the Philippines</h3><p>Cum laude. Head developer of my team, building an application and a website app.</p></div></div>
-</section>
-
-<style>
-.contact{text-align:center}
-.contact h2{font-weight:700;font-size:clamp(2.4rem,7vw,5rem);line-height:1;letter-spacing:-.035em}
-.contact h2 span{color:var(--accent)}
-.contact .lead{margin:20px auto 0}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:32px;text-align:left}
-.ci{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.ci code{font-family:var(--mono);font-size:1rem;overflow-wrap:anywhere}
-.cp{font:500 .8125rem var(--mono);background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:9px 16px;cursor:pointer;transition:filter .2s}
-.cp:hover{filter:brightness(1.08)}
-.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
-.contact .lead{text-align:center}
-footer{padding:28px 0 44px;border-top:1px solid var(--line);text-align:center}
-</style>
-<section class="wrap sec contact" id="contact" aria-labelledby="contact-h">
-  <h2 id="contact-h">Ready to add someone<br>who <span>delivers?</span></h2>
-  <p class="lead">I'm looking for an IT support, web development or UI/UX role where I can contribute from day one and keep growing with the team. Reach me any way below.</p>
-  <div class="info">
-    <div class="ci"><span class="mono">Mobile</span><code id="phone">+63 921 632 6496</code><button type="button" class="cp" data-target="phone">Copy number</button></div>
-    <div class="ci"><span class="mono">Email</span><code id="email">maglana.gabriel11.19@gmail.com</code><button type="button" class="cp" data-target="email">Copy email</button></div>
-    <div class="ci"><span class="mono">Location</span><code>Quezon City, Philippines</code></div>
-  </div>
-  <div class="links">
-    <a class="btn" href="https://github.com/gab0011" rel="noopener">GitHub</a>
-    <!-- <a class="btn" href="https://www.linkedin.com/in/maglanajhon/" rel="noopener">LinkedIn</a> -->
-  </div>
-</section>
-</main>
-<footer class="wrap"><span class="mono">© 2026 Jhon Gabriel E. Maglana · Quezon City, Philippines</span></footer>
-
-<script>
-(function(){
-  document.querySelectorAll('.filters button').forEach(function(b){
-    b.addEventListener('click',function(){
-      var f=b.getAttribute('data-f');
-      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      document.querySelectorAll('#skill-grid .skill').forEach(function(s){s.hidden=!(f==='all'||s.getAttribute('data-c')===f)});
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
     });
   });
-  document.querySelectorAll('.cp').forEach(function(c){
-    var label=c.textContent;
-    c.addEventListener('click',function(){
-      var t=document.getElementById(c.getAttribute('data-target')).textContent;
-      var done=function(m){c.textContent=m;setTimeout(function(){c.textContent=label},1800)};
-      try{navigator.clipboard.writeText(t).then(function(){done('Copied')},function(){done('Select and copy')})}
-      catch(x){done('Select and copy')}
-    });
-  });
-})();
-</script>
+}
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
