@@ -80,6 +80,12 @@ h1 span:not(.period) { letter-spacing:-.1em; }
 .tag-list span { border:1px solid var(--line); padding:6px 9px; border-radius:99px; color:#666; font-size:9px; }
 .round-link { width:40px; height:40px; display:grid; place-items:center; flex:0 0 auto; border:1px solid var(--ink); border-radius:50%; font-size:17px; transition:background .2s,color .2s; }
 .round-link:hover { background:var(--ink); color:white; }
+
+.project-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.project-action { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 15px; border:1px solid var(--ink); border-radius:99px; font-size:11px; font-weight:600; transition:background .2s ease,color .2s ease,transform .2s ease; }
+.project-action:hover { transform:translateY(-2px); background:var(--ink); color:#fff; }
+.project-action-outline { background:transparent; color:var(--ink); }
+.project-action-outline:hover { background:var(--soft); color:var(--ink); }
 .work-disclaimer { color:#858580; font-size:11px; line-height:1.6; margin:18px 0 0; }
 .about-section { display:grid; grid-template-columns:1fr 1fr; gap:8%; background:var(--soft); }
 .about-section .section-heading { margin:0; }
@@ -229,24 +235,67 @@ h1 span:not(.period) { letter-spacing:-.1em; }
         </div>
         <article class="project-card">
           <div class="project-preview preview-one">
-            <div class="browser-bar"><i></i><i></i><i></i><span>personal-web-project</span></div>
+            <div class="browser-bar"><i></i><i></i><i></i><span>beepay-payment</span></div>
             <div class="preview-content">
-              <span class="preview-label">WEB DEVELOPMENT</span>
+              <span class="preview-label">DIGITAL PAYMENT CONCEPT</span>
               <div class="preview-lines"><b></b><b></b><b></b></div>
               <div class="preview-shapes"><span></span><span></span><span></span></div>
             </div>
             <span class="preview-index">PROJECT 01</span>
           </div>
           <div class="project-info">
-            <div><p class="project-category">PERSONAL PROJECTS</p><h3>Personal Web Projects</h3></div>
-            <p>Project work using HTML, CSS, JavaScript, Bootstrap, WordPress, and Figma. Visit GitHub to explore the work currently available there.</p>
-            <div class="project-bottom">
-              <div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span></div>
-              <a class="round-link" href="https://github.com/gab0011" target="_blank" rel="noreferrer" aria-label="View GitHub projects">↗</a>
+            <div><p class="project-category">WEB DESIGN · FRONT-END</p><h3>BeePay Payment</h3></div>
+            <p>A digital payment website concept with a clean interface and a focus on presenting payment-related information clearly.</p>
+            <div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript*</span></div>
+            <div class="project-actions">
+              <a class="project-action" href="https://gab0011.github.io/beepay-payment/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="project-action project-action-outline" href="https://github.com/gab0011/beepay-payment" target="_blank" rel="noopener noreferrer">View Code ↗</a>
             </div>
           </div>
         </article>
-        <p class="work-disclaimer">Only the personal-project information listed in my CV is shown here. More individual project cards can be added as project details and screenshots are ready.</p>
+
+        <article class="project-card" style="margin-top:22px">
+          <div class="project-preview preview-two">
+            <div class="browser-bar"><i></i><i></i><i></i><span>alder-clinic</span></div>
+            <div class="preview-content">
+              <span class="preview-label">CLINIC WEBSITE</span>
+              <div class="preview-lines"><b></b><b></b><b></b></div>
+              <div class="preview-shapes"><span></span><span></span><span></span></div>
+            </div>
+            <span class="preview-index">PROJECT 02</span>
+          </div>
+          <div class="project-info">
+            <div><p class="project-category">WEB DESIGN · FRONT-END</p><h3>Alder Clinic</h3></div>
+            <p>A clinic website concept designed to present information in a clear, approachable, and easy-to-navigate layout.</p>
+            <div class="tag-list"><span>HTML</span><span>CSS*</span><span>JavaScript*</span></div>
+            <div class="project-actions">
+              <a class="project-action" href="https://gab0011.github.io/alder-clinic/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="project-action project-action-outline" href="https://github.com/gab0011/alder-clinic" target="_blank" rel="noopener noreferrer">View Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" style="margin-top:22px">
+          <div class="project-preview preview-three">
+            <div class="browser-bar"><i></i><i></i><i></i><span>northstar-solar</span></div>
+            <div class="preview-content">
+              <span class="preview-label">SOLAR ENERGY</span>
+              <div class="preview-lines"><b></b><b></b><b></b></div>
+              <div class="preview-shapes"><span></span><span></span><span></span></div>
+            </div>
+            <span class="preview-index">PROJECT 03</span>
+          </div>
+          <div class="project-info">
+            <div><p class="project-category">WEB DESIGN · FRONT-END</p><h3>Northstar Solar</h3></div>
+            <p>A solar energy website concept presenting clean-energy solutions through a modern, straightforward web experience.</p>
+            <div class="tag-list"><span>HTML</span><span>CSS*</span><span>JavaScript*</span></div>
+            <div class="project-actions">
+              <a class="project-action" href="https://gab0011.github.io/northstar-solar/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="project-action project-action-outline" href="https://github.com/gab0011/northstar-solar" target="_blank" rel="noopener noreferrer">View Code ↗</a>
+            </div>
+          </div>
+        </article>
+        <p class="work-disclaimer">*Confirm the technologies used for each project before publishing. Live Demo links require the projects to be deployed and publicly accessible.</p>
       </section>
 
       <section class="section about-section" id="about">
